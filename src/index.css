@@ -1,0 +1,6 @@
+@import "tailwindcss";
+
+/* Tambahan agar peta Leaflet tampil penuh */
+#root {
+  height: 100vh;
+}
