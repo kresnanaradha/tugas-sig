@@ -39,8 +39,9 @@ const BaliMap = ({ isLoggedIn, setIsLoggedIn, markers, fetchData }) => {
   const [routeCoords, setRouteCoords] = useState([]);
   const [routeInfo, setRouteInfo] = useState(null);
   const [isRouting, setIsRouting] = useState(false);
+  const [clickedMarkerId, setClickedMarkerId] = useState(null);
 
-  const [searchParams] = useSearchParams();
+  const [searchParams, setSearchParams] = useSearchParams();
 
   useEffect(() => {
     Promise.all([
@@ -161,7 +162,7 @@ const BaliMap = ({ isLoggedIn, setIsLoggedIn, markers, fetchData }) => {
       <div className="flex-1 relative">
         <MapContainer center={[-8.4095, 115.1889]} zoom={11} className="h-full w-full">
           <TileLayer url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" />
-          <MapController targetMarker={targetMarker} markers={markers} />
+          <MapController targetMarker={targetMarker} markers={markers} clickedMarkerId={clickedMarkerId} />
           <FlyToUser pos={userLocation} />
           <ClickHandler isLoggedIn={isLoggedIn} onMapClick={(c) => { setTempCoords(c); setEditId(null); setShowForm(true); }} />
 
@@ -188,7 +189,16 @@ const BaliMap = ({ isLoggedIn, setIsLoggedIn, markers, fetchData }) => {
                   draggable={isLoggedIn}
                   eventHandlers={{
                     dragend: (e) => updatePosition(m.id, e.target.getLatLng()),
-                    contextmenu: () => isLoggedIn && deleteMarker(m.id)
+                    contextmenu: () => isLoggedIn && deleteMarker(m.id),
+                    popupopen: () => {
+                      setClickedMarkerId(m.id);
+                      if (searchParams.get('open')) {
+                        const p = new URLSearchParams(searchParams);
+                        p.delete('open');
+                        setSearchParams(p);
+                      }
+                    },
+                    popupclose: () => setClickedMarkerId(null),
                   }}
                 >
                   <Popup>

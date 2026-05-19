@@ -2,7 +2,7 @@ import { useMap, CircleMarker } from 'react-leaflet';
 import { useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
 
-const MapController = ({ targetMarker, markers = [] }) => {
+const MapController = ({ targetMarker, markers = [], clickedMarkerId = null }) => {
   const map = useMap();
   const [searchParams] = useSearchParams();
 
@@ -18,7 +18,8 @@ const MapController = ({ targetMarker, markers = [] }) => {
     }
   }, [targetMarker, latUrl, lngUrl, map]);
 
-  const highlighted = openId ? markers.find(m => String(m.id) === String(openId)) : null;
+  const activeId = clickedMarkerId != null ? String(clickedMarkerId) : openId;
+  const highlighted = activeId ? markers.find(m => String(m.id) === String(activeId)) : null;
   if (!highlighted) return null;
 
   return (
