@@ -1,16 +1,6 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
-import { 
-  ChevronRight, 
-  LayoutDashboard, 
-  LogOut, 
-  LogIn, 
-  UtensilsCrossed, 
-  Coffee, 
-  IceCream, 
-  GlassWater,
-  ChefHat
-} from 'lucide-react';
+import { ChevronRight, LayoutDashboard, LogOut, LogIn, UtensilsCrossed, Coffee, IceCream, GlassWater, ChefHat } from 'lucide-react';
 
 // Helper untuk memberikan ikon yang sesuai dengan rumpun kuliner
 const getGroupIcon = (id) => {
@@ -76,9 +66,9 @@ const Sidebar = ({ groups, selectedGroup, onGroupChange, isLoggedIn, setIsLogged
         </div>
       </div>
 
-      {/* 4. CATEGORY LIST */}
+      {/* 5. CATEGORY LIST */}
       <div className="flex-1 overflow-y-auto px-8 py-4 space-y-4 custom-scrollbar">
-        <p className="text-[10px] font-black text-slate-300 uppercase tracking-[0.2em] px-1">Menu Utama</p>
+        <p className="text-[10px] font-black text-slate-300 uppercase tracking-[0.2em] px-1">Pilih Kategori</p>
         
         {groups.map((group) => (
           <div 

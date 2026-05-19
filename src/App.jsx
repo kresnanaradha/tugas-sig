@@ -5,6 +5,7 @@ import BaliMap from './components/Map/Map';
 import Login from './components/Auth/Login';
 import DataTable from './components/UI/DataTable';
 import CategoryDetail from './components/Category/CategoryDetail';
+import MenuPage from './components/Menu/MenuPage';
 
 function App() {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
@@ -57,6 +58,9 @@ function App() {
           />
         } />
         
+        {/* Halaman Menu Kuliner */}
+        <Route path="/menu/:id" element={<MenuPage markers={markers} isLoggedIn={isLoggedIn} />} />
+
         {/* Halaman Login */}
         <Route path="/login" element={<Login setIsLoggedIn={setIsLoggedIn} />} />
 

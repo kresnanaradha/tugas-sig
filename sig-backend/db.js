@@ -4,7 +4,7 @@ const db = mysql.createConnection({
   host: 'localhost',
   user: 'root',      
   password: '',      
-  database: 'sig-bali'
+  database: 'sig-bali-rev'
 });
 
 db.connect((err) => {

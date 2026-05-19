@@ -68,6 +68,41 @@ app.delete('/api/points/:id', (req, res) => {
   });
 });
 
+// --- MENU ITEMS ---
+
+// Buat tabel otomatis jika belum ada
+db.query(`CREATE TABLE IF NOT EXISTS menu_items (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  point_id INT NOT NULL,
+  nama VARCHAR(150) NOT NULL,
+  deskripsi TEXT,
+  harga VARCHAR(50),
+  kategori VARCHAR(100),
+  FOREIGN KEY (point_id) REFERENCES points(id) ON DELETE CASCADE
+)`);
+
+app.get('/api/menu/:point_id', (req, res) => {
+  handleQuery(res, 'SELECT * FROM menu_items WHERE point_id = ? ORDER BY kategori, id', [req.params.point_id]);
+});
+
+app.post('/api/menu', (req, res) => {
+  const { point_id, nama, deskripsi, harga, kategori } = req.body;
+  db.query('INSERT INTO menu_items (point_id, nama, deskripsi, harga, kategori) VALUES (?, ?, ?, ?, ?)',
+    [point_id, nama, deskripsi, harga, kategori],
+    (err, result) => {
+      if (err) return res.status(500).json(err);
+      res.json({ message: 'Menu berhasil ditambahkan!', id: result.insertId });
+    }
+  );
+});
+
+app.delete('/api/menu/:id', (req, res) => {
+  db.query('DELETE FROM menu_items WHERE id = ?', [req.params.id], (err) => {
+    if (err) return res.status(500).json(err);
+    res.json({ message: 'Menu berhasil dihapus!' });
+  });
+});
+
 // --- AUTH ---
 
 app.post('/api/login', (req, res) => {
